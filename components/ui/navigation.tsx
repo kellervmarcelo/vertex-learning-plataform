@@ -12,10 +12,13 @@ export function NavLinks({
   items,
   label = "Main",
   className,
+  linkClassName = "text-body",
 }: {
   items: NavItem[];
   label?: string;
   className?: string;
+  /** Type size of the links; the design system uses body, the site header 15px. */
+  linkClassName?: string;
 }) {
   return (
     <nav aria-label={label} className={className}>
@@ -26,7 +29,8 @@ export function NavLinks({
               href={item.href}
               aria-current={item.active ? "page" : undefined}
               className={cn(
-                "rounded-xs text-body font-medium transition-colors",
+                "rounded-xs font-medium transition-colors",
+                linkClassName,
                 item.active ? "text-primary-500" : "text-neutral-900 hover:text-primary-500",
                 focusRing,
               )}

@@ -17,22 +17,32 @@ export function LogoMark({ size = 32, className }: { size?: number; className?: 
   );
 }
 
+const logoSizes = {
+  /** Compact navigation, as in the design system. */
+  md: { mark: 28, text: "gap-2 text-heading-3" },
+  /** Site header. */
+  header: { mark: 34, text: "gap-2.5 text-2xl" },
+  /** Design system cover. */
+  lg: { mark: 44, text: "gap-3 text-[2rem]" },
+};
+
 export function Logo({
   size = "md",
   className,
 }: {
-  size?: "md" | "lg";
+  size?: keyof typeof logoSizes;
   className?: string;
 }) {
+  const { mark, text } = logoSizes[size];
   return (
     <span
       className={cn(
         "inline-flex items-center font-semibold tracking-tight text-neutral-900",
-        size === "lg" ? "gap-3 text-[2rem]" : "gap-2 text-heading-3 font-semibold",
+        text,
         className,
       )}
     >
-      <LogoMark size={size === "lg" ? 44 : 28} />
+      <LogoMark size={mark} />
       Vertex
     </span>
   );
