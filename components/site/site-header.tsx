@@ -1,5 +1,6 @@
-import { Bell, UserRound } from "lucide-react";
+import { Bell } from "lucide-react";
 import Link from "next/link";
+import { AccountControls } from "@/components/site/account-controls";
 import { Icon, Logo, NavLinks, type NavItem } from "@/components/ui";
 
 const focusRing =
@@ -23,7 +24,7 @@ export function SiteHeader() {
         className="order-last w-full pb-4 md:order-none md:ml-15.5 md:w-auto md:pb-0"
       />
 
-      <div className="ml-auto flex items-center gap-5">
+      <div className="ml-auto flex items-center gap-3 sm:gap-5">
         {/* Presentational: notifications have no backend yet. */}
         <button
           type="button"
@@ -32,14 +33,7 @@ export function SiteHeader() {
         >
           <Icon icon={Bell} size={24} strokeWidth={1.5} />
         </button>
-        {/* Placeholder until Clerk provides the signed-in user's photo. */}
-        <span
-          role="img"
-          aria-label="Your account"
-          className="flex size-10 items-center justify-center rounded-full border-[3px] border-white bg-neutral-100 text-neutral-500 shadow-md md:size-13"
-        >
-          <Icon icon={UserRound} size={22} strokeWidth={1.75} />
-        </span>
+        <AccountControls />
       </div>
     </header>
   );
