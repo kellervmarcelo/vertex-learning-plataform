@@ -4,10 +4,18 @@ import Link from "next/link";
 import { FooterBars } from "@/components/site/footer-bars";
 import { SearchBar } from "@/components/site/search-bar";
 import { ButtonLink, CourseCard, Icon } from "@/components/ui";
-import { getCourses } from "@/lib/courses";
+import { formatDuration } from "@/lib/format-duration";
+import { getFeaturedCourses } from "@/lib/sanity/content";
+import { urlFor } from "@/lib/sanity/image";
+
+const LEVEL_LABELS = {
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+};
 
 export default async function Home() {
-  const courses = await getCourses();
+  const courses = await getFeaturedCourses();
 
   return (
     <main className="flex flex-1 flex-col">
@@ -62,18 +70,17 @@ export default async function Home() {
                   className="w-full"
                   icon={
                     <Image
-                      src={course.icon.src}
-                      alt={course.icon.alt}
+                      src={urlFor(course.coverImage).width(144).height(144).url()}
+                      alt=""
                       width={72}
                       height={72}
-                      unoptimized
                       className="size-18 rounded-md"
                     />
                   }
                   title={course.title}
                   description={course.summary}
-                  level={course.level}
-                  duration={course.duration}
+                  level={LEVEL_LABELS[course.level]}
+                  duration={formatDuration(course.durationSeconds)}
                   modules={course.moduleCount}
                 />
               </li>
