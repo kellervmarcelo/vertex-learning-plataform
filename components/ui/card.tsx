@@ -1,4 +1,12 @@
-import { CirclePlay, Clock, ExternalLink, FileText, Folder } from "lucide-react";
+import {
+  ChartNoAxesColumnIncreasing,
+  CirclePlay,
+  Clock,
+  ExternalLink,
+  File,
+  FileText,
+  Folder,
+} from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
@@ -33,7 +41,83 @@ function MetaDot() {
   return <span aria-hidden className="size-0.5 rounded-full bg-neutral-500" />;
 }
 
-export function CourseCard({
+type CourseCardProps = {
+  /**
+   * Course mark. In the "row" layout it sits in a dark tile (a letter or glyph);
+   * in the "stacked" layout it is rendered as is, 72px (a logo image).
+   */
+  icon: ReactNode;
+  title: string;
+  description: string;
+  level: string;
+  duration: string;
+  modules: number;
+  /** "row": icon beside the text (design system). "stacked": icon above, as in the catalog. */
+  layout?: "row" | "stacked";
+  /** Makes the whole card a link. */
+  href?: string;
+  className?: string;
+};
+
+export function CourseCard({ layout = "row", ...props }: CourseCardProps) {
+  return layout === "stacked" ? <StackedCourseCard {...props} /> : <RowCourseCard {...props} />;
+}
+
+function StackedCourseCard({
+  icon,
+  title,
+  description,
+  level,
+  duration,
+  modules,
+  href,
+  className,
+}: Omit<CourseCardProps, "layout">) {
+  return (
+    // Same surface as <Card>, with its own padding: the footer is inset less than the body.
+    <article
+      className={cn(
+        "relative flex flex-col rounded-lg border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md",
+        "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary-400",
+        className,
+      )}
+    >
+      <div className="flex flex-1 flex-col px-6.5 pt-8 pb-10">
+        <div className="size-18 shrink-0">{icon}</div>
+        <h3 className="mt-7 font-display text-[1.3125rem] leading-7 text-neutral-900">
+          {href ? (
+            // Stretched link: the whole card is clickable, the title names it.
+            <Link href={href} className="outline-none after:absolute after:inset-0 after:rounded-lg">
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </h3>
+        <p className="mt-4 text-body leading-6 text-neutral-700">{description}</p>
+      </div>
+      <dl className="mx-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-neutral-200 pt-6 pb-8 text-[0.625rem] leading-4 text-neutral-700">
+        <div className="flex items-center gap-1.5">
+          <dt className="sr-only">Level</dt>
+          <Icon icon={ChartNoAxesColumnIncreasing} size={13} strokeWidth={1.75} />
+          <dd>{level}</dd>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <dt className="sr-only">Duration</dt>
+          <Icon icon={Clock} size={13} strokeWidth={1.75} />
+          <dd>{duration}</dd>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <dt className="sr-only">Modules</dt>
+          <Icon icon={File} size={13} strokeWidth={1.75} />
+          <dd>{modules} modules</dd>
+        </div>
+      </dl>
+    </article>
+  );
+}
+
+function RowCourseCard({
   icon,
   title,
   description,
@@ -41,16 +125,7 @@ export function CourseCard({
   duration,
   modules,
   className,
-}: {
-  /** Course mark shown in the dark tile, e.g. a letter or logo. */
-  icon: ReactNode;
-  title: string;
-  description: string;
-  level: string;
-  duration: string;
-  modules: number;
-  className?: string;
-}) {
+}: Omit<CourseCardProps, "layout" | "href">) {
   return (
     <Card className={cn("gap-6", className)}>
       <div className="flex gap-4">

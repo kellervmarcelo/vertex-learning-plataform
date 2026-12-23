@@ -3,10 +3,10 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export type ButtonVariant = "primary" | "secondary" | "tertiary" | "text";
-export type ButtonSize = "md" | "lg";
+export type ButtonSize = "md" | "lg" | "xl";
 
 const base =
-  "inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors " +
+  "inline-flex shrink-0 items-center justify-center font-medium whitespace-nowrap transition-colors " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 " +
   "disabled:pointer-events-none aria-disabled:pointer-events-none";
 
@@ -41,8 +41,13 @@ const variants: Record<ButtonVariant, { idle: string; hovered: string; disabled:
   },
 };
 
-const textSizes: Record<ButtonSize, string> = { md: "text-sm", lg: "text-base" };
-const paddings: Record<ButtonSize, string> = { md: "px-3", lg: "px-4" };
+/** Height, radius and type per size. xl is the hero call to action on the home page. */
+const sizes: Record<ButtonSize, string> = {
+  md: "h-11 gap-2 rounded-md text-sm",
+  lg: "h-11 gap-2 rounded-md text-base",
+  xl: "h-15 gap-5 rounded-sm text-lg",
+};
+const paddings: Record<ButtonSize, string> = { md: "px-3", lg: "px-4", xl: "px-6" };
 
 export function buttonStyles({
   variant = "primary",
@@ -61,7 +66,7 @@ export function buttonStyles({
     base,
     forceHover ? v.hovered : v.idle,
     v.disabled,
-    textSizes[size],
+    sizes[size],
     // The text button has no box, so it takes no horizontal padding.
     variant !== "text" && paddings[size],
     className,

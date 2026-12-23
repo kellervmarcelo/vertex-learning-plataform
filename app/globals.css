@@ -77,6 +77,15 @@
   --font-sans: var(--font-inter);
 }
 
+/* Faint diagonal hatching outside the site frame (design/vertex-home.png). */
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-neutral-300) 35%, transparent) 0 1px,
+    transparent 1px 9px
+  );
+}
+
 @layer base {
   body {
     @apply bg-neutral-50 font-sans text-body text-neutral-900;
