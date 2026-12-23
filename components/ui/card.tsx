@@ -110,7 +110,9 @@ function StackedCourseCard({
         <div className="flex items-center gap-1.5">
           <dt className="sr-only">Modules</dt>
           <Icon icon={File} size={13} strokeWidth={1.75} />
-          <dd>{modules} modules</dd>
+          <dd>
+            {modules} {modules === 1 ? "module" : "modules"}
+          </dd>
         </div>
       </dl>
     </article>
@@ -151,7 +153,9 @@ function RowCourseCard({
         <div className="flex items-center gap-1.5">
           <dt className="sr-only">Modules</dt>
           <Icon icon={Folder} size={16} />
-          <dd>{modules} modules</dd>
+          <dd>
+            {modules} {modules === 1 ? "module" : "modules"}
+          </dd>
         </div>
       </dl>
     </Card>
